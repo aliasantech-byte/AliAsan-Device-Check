@@ -106,14 +106,14 @@ jobs:
           fi
 
           mkdir -p release-output
-          cp "$APK_PATH" release-output/AliAsan-Device-Check-v1.0.apk
+          cp "$APK_PATH" release-output/AliAsan-Device-Check-v1.1.apk
 
           echo "Release APK generated successfully."
 
       - name: Upload Signed Release APK
         uses: actions/upload-artifact@v4
         with:
-          name: AliAsan-Device-Check-v1.0-Release
-          path: release-output/AliAsan-Device-Check-v1.0.apk
+          name: AliAsan-Device-Check-v1.1-Release
+          path: release-output/AliAsan-Device-Check-v1.1.apk
           if-no-files-found: error
           retention-days: 14
