@@ -36,11 +36,6 @@ jobs:
           test -f settings.gradle.kts
           test -f build.gradle.kts
           test -f app/build.gradle.kts
-          test -f gradlew
-          test -f gradle/wrapper/gradle-wrapper.properties
-
-      - name: Make Gradle Wrapper Executable
-        run: chmod +x ./gradlew
 
       - name: Decode Release Keystore
         shell: bash
@@ -91,7 +86,7 @@ jobs:
           ALIASAN_KEY_PASSWORD: ${{ secrets.ALIASAN_KEY_PASSWORD }}
         run: |
           set -euo pipefail
-          ./gradlew :app:assembleRelease --no-daemon --stacktrace
+          gradle :app:assembleRelease --no-daemon --stacktrace
 
       - name: Verify APK Output
         shell: bash
